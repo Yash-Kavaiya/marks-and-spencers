@@ -118,7 +118,7 @@ PRODUCTS = [
         "name": "Apothecary Scented Candle",
         "category": "home",
         "price": 12.50,
-        "image": "https://images.unsplash.com/photo-1602874801006-e26c4c5b5e6a?auto=format&fit=crop&w=640&q=80",
+        "image": "https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=640&q=80",
         "blurb": "Hand-poured candle with notes of amber and cedarwood.",
     },
     {
@@ -126,7 +126,7 @@ PRODUCTS = [
         "name": "Egyptian Cotton Towel",
         "category": "home",
         "price": 10.00,
-        "image": "https://images.unsplash.com/photo-1620912189865-1e8a1d1a0a3f?auto=format&fit=crop&w=640&q=80",
+        "image": "https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=640&q=80",
         "blurb": "Plush, absorbent and beautifully soft.",
     },
 ]

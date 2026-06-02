@@ -13,7 +13,10 @@
       "Read(//tmp/**)",
       "Bash(netstat -ano)",
       "Bash(gcloud services *)",
-      "Bash(gcloud run *)"
+      "Bash(gcloud run *)",
+      "mcp__plugin_playwright_playwright__browser_take_screenshot",
+      "Bash(grep -vE '^\\\\.venv$')",
+      "mcp__plugin_playwright_playwright__browser_wait_for"
     ]
   }
 }
