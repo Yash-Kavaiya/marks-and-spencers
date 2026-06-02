@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Marks & Spencer{% endblock %}</title>
+  <meta name="description" content="Marks & Spencer — quality clothing, food and homeware, with an AI assistant on hand to help you shop." />
+
+  <!-- CX Agent Studio chat-messenger SDK -->
+  <script defer
+    src="https://www.gstatic.com/chat-messenger/sdk/prod/v1.16/chat-messenger.js">
+  </script>
+  <link rel="stylesheet" href="https://www.gstatic.com/chat-messenger/sdk/prod/v1.16/themes/chat-messenger-default.css">
+  <link rel="stylesheet" href="https://www.gstatic.com/chat-messenger/sdk/prod/v1.16/themes/chat-messenger-layout.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="promo-bar">Free standard delivery on orders over £50 &nbsp;·&nbsp; Sparks members get more</div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="brand" href="{{ url_for('home') }}">
+        <span class="brand-mark">M&amp;S</span>
+        <span class="brand-word">MARKS &amp; SPENCER</span>
+      </a>
+      <nav class="main-nav">
+        <a href="{{ url_for('home') }}" class="{% block nav_home %}{% endblock %}">Home</a>
+        {% for c in categories %}
+          <a href="{{ url_for('shop') }}?category={{ c.key }}">{{ c.label }}</a>
+        {% endfor %}
+        <a href="{{ url_for('about') }}" class="{% block nav_about %}{% endblock %}">About</a>
+        <a href="{{ url_for('contact') }}" class="{% block nav_contact %}{% endblock %}">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="{{ url_for('shop') }}" class="icon-link" aria-label="Shop">Shop</a>
+        <span class="icon-link" aria-hidden="true">♡</span>
+        <span class="icon-link bag" aria-hidden="true">Bag&nbsp;(0)</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <h4>Shop</h4>
+        {% for c in categories %}
+          <a href="{{ url_for('shop') }}?category={{ c.key }}">{{ c.label }}</a>
+        {% endfor %}
+      </div>
+      <div>
+        <h4>Help</h4>
+        <a href="{{ url_for('contact') }}">Contact us</a>
+        <a href="{{ url_for('contact') }}">Delivery &amp; returns</a>
+        <a href="{{ url_for('about') }}">About M&amp;S</a>
+      </div>
+      <div>
+        <h4>Need a hand?</h4>
+        <p class="muted">Tap the chat button in the corner to ask our AI assistant about products, orders and stores — any time.</p>
+      </div>
+      <div>
+        <h4>Stay in touch</h4>
+        <form class="newsletter" onsubmit="return false;">
+          <input type="email" placeholder="Your email address" aria-label="Email address" />
+          <button type="submit">Sign up</button>
+        </form>
+        <p class="muted">Get the latest offers and new-season arrivals.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© {{ current_year }} Marks and Spencer plc. Demo storefront — not an official M&amp;S site.</div>
+  </footer>
+
+  <!-- CX Agent Studio: register the deployment, then mount the messenger -->
+  <script>
+    window.addEventListener("chat-messenger-loaded", () => {
+      chatSdk.registerContext(
+        chatSdk.prebuilts.ces.createContext({
+          deploymentName: "{{ ces_deployment_name }}",
+          tokenBroker: {
+            enableTokenBroker: true,
+            enableRecaptcha: false
+          }
+        }),
+      );
+    });
+  </script>
+  <!-- Update url-allowlist with a comma-separated list of origins allowed to render images -->
+  <chat-messenger
+    url-allowlist="*"
+  >
+    <chat-messenger-container
+      chat-title="Marks and Spencers"
+      chat-title-icon="https://gstatic.com/dialogflow-console/common/assets/ccai-favicons/conversational_agents.png"
+      enable-file-upload
+      enable-audio-input
+    >
+      <chat-reset-session-button
+        slot="titlebar-actions"
+        title-text="Start new chat"
+      ></chat-reset-session-button>
+      <chat-toggle-dialog-button
+        slot="titlebar-actions"
+        title-text-expanded="Collapse"
+        title-text-collapsed="Expand"
+      ></chat-toggle-dialog-button>
+      <chat-messenger-close-button
+        slot="titlebar-actions"
+        title-text="Close"
+      ></chat-messenger-close-button>
+    </chat-messenger-container>
+  </chat-messenger>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

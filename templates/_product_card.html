@@ -1,0 +1,13 @@
+<article class="product-card">
+  <div class="product-media">
+    <img src="{{ p.image }}" alt="{{ p.name }}" loading="lazy" />
+  </div>
+  <div class="product-body">
+    <h3 class="product-name">{{ p.name }}</h3>
+    <p class="product-blurb">{{ p.blurb }}</p>
+    <div class="product-foot">
+      <span class="product-price">£{{ '%.2f'|format(p.price) }}</span>
+      <button class="btn btn-small" type="button">Add to bag</button>
+    </div>
+  </div>
+</article>

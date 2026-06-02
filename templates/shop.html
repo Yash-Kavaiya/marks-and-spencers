@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} — Marks & Spencer{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="page-head-inner">
+    <p class="eyebrow">Shop</p>
+    <h1>{{ heading }}</h1>
+    <p class="muted">{{ products|length }} item{{ '' if products|length == 1 else 's' }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shop-filters">
+    <a class="chip {{ 'chip-active' if selected == 'all' else '' }}" href="{{ url_for('shop') }}">All</a>
+    {% for c in categories %}
+      <a class="chip {{ 'chip-active' if selected == c.key else '' }}" href="{{ url_for('shop') }}?category={{ c.key }}">{{ c.label }}</a>
+    {% endfor %}
+  </div>
+
+  {% if products %}
+    <div class="product-grid">
+      {% for p in products %}
+        {% include "_product_card.html" %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted center">No products found in this category.</p>
+  {% endif %}
+</section>
+{% endblock %}

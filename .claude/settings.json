@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m venv .venv)",
+      "Bash(./.venv/Scripts/pip.exe install *)",
+      "Bash(./.venv/Scripts/python.exe -c \"import flask, gunicorn, werkzeug; print\\('flask', flask.__version__\\)\")",
+      "Bash(command -v python)",
+      "Bash(python -m venv .venv)",
+      "Bash(.venv/Scripts/python -m pip install -q -r requirements.txt)",
+      "Bash(.venv/Scripts/python -c \"import flask, gunicorn, werkzeug; print\\('flask', flask.__version__, '| werkzeug', werkzeug.__version__\\)\")",
+      "Bash(.venv/Scripts/python -c \"from importlib.metadata import version; print\\('flask', version\\('flask'\\)\\); print\\('gunicorn', version\\('gunicorn'\\)\\); print\\('werkzeug', version\\('werkzeug'\\)\\)\")",
+      "Bash(PORT=8080 .venv/Scripts/python main.py)",
+      "Read(//tmp/**)",
+      "Bash(netstat -ano)",
+      "Bash(gcloud services *)",
+      "Bash(gcloud run *)"
+    ]
+  }
+}

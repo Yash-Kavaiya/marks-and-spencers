@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Marks & Spencer — Clothing, Food & Home{% endblock %}
+{% block nav_home %}active{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">New season</p>
+    <h1>Quality worth every penny</h1>
+    <p class="hero-sub">Discover beautifully made clothing, irresistible food and homeware you'll love — with our AI assistant ready to help you find it.</p>
+    <div class="hero-cta">
+      <a href="{{ url_for('shop') }}" class="btn btn-primary">Shop new in</a>
+      <a href="{{ url_for('shop') }}?category=food" class="btn btn-ghost">Explore Food &amp; Wine</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>Shop by category</h2>
+    <p class="muted">Everything you need, all in one place.</p>
+  </div>
+  <div class="category-grid">
+    {% for c in categories %}
+      <a class="category-card cat-{{ c.key }}" href="{{ url_for('shop') }}?category={{ c.key }}">
+        <span class="category-label">{{ c.label }}</span>
+        <span class="category-go">Shop now →</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>Featured this week</h2>
+    <p class="muted">Hand-picked favourites from across the store.</p>
+  </div>
+  <div class="product-grid">
+    {% for p in featured %}
+      {% include "_product_card.html" %}
+    {% endfor %}
+  </div>
+  <div class="center"><a class="btn btn-primary" href="{{ url_for('shop') }}">View all products</a></div>
+</section>
+
+<section class="assistant-banner">
+  <div class="assistant-inner">
+    <h2>Need help choosing?</h2>
+    <p>Our AI shopping assistant can recommend products, check store details and answer your questions in seconds.</p>
+    <p class="assistant-hint">Tap the <strong>chat button</strong> in the bottom corner to start a conversation.</p>
+  </div>
+</section>
+{% endblock %}
